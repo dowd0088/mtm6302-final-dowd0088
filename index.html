@@ -331,6 +331,88 @@
             </div>
         </section>
 
+        <!-- F3: Step Counter -->
+         <section id="steps" class="page-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">F3: STEP COUNTER</p>
+                    <h1>Daily Steps</h1>
+                    <p>Keep track of your daily movement.</p>
+                </div>
+            </div>
+
+            <div class="content-card step-counter-card">
+                <p class="card-label">Today's Step Count</p>
+
+                <div class="step-count">
+                    --
+                </div>
+
+                <p>Daily step information is not currently connected.</p>
+
+                <div class="status-message" role="status">
+                    <h2>Step Tracking Unavailable</h2>
+
+                    <p>
+                        Fitpulse needs access to a supported phone step-tracking
+                        source to display your daily steps.
+                    </p>
+
+                    <p>
+                        If your device does not provide step information,
+                        this feature will remain unavailable.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>Step History</h2>
+
+                <div id="step-history" class="empty-state">
+                    <p>No step information available yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+         <section id="settings" class="page-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR ACCOUNT</p>
+                    <h1>Settings</h1>
+                    <p>Manage your Fitpulse profile and preferences.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>Profile</h2>
+
+                <p>Your saved profile information will appear here.</p>
+
+                <a href="#welcome" class="text-link">Edit Profile</a>
+            </div>
+
+            <div class="content-card">
+                <h2>Preferences</h2>
+
+                <div class="form-group">
+                    <label for="preferred-unit">Preferred Weight Unit</label>
+
+                    <select id="preferred-unit" name="preferred-unit">
+                        <option value="kg">Kilograms (kg)</option>
+                        <option value="lbs">Pounds (lbs)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>About Fitpulse</h2>
+                <p>Track. Improve. Get Stronger.</p>
+                <p>Fitpulse keeps your fitness information organized in one place.</p>
+            </div>
+        </section>
+
+
     </main>
     
 </body>
