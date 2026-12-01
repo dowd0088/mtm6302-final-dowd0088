@@ -1,0 +1,408 @@
+/* Javascript Plan
+
+This file will contain the javascript for the mtm6302 final project. The project is a fitness tracker that 
+will allow users to track their workouts, weight, and steps. The project will also allow users to view statistics 
+about their fitness progress.
+
+*/
+
+/* 
+=========================================
+1. Variables and data 
+=========================================
+
+Create an empty array called workouts.
+This will store workout objects.
+
+Create an empty array called weightEntries.
+This will store weight entry objects.
+
+Create an empty array called dailySteps.
+This will store daily step objects.
+
+Create an empty object called userProfile.
+This will store the user's basic profile information.
+
+Each workout object will contain:
+- id
+- exercise
+- date
+- weight
+- sets
+- reps
+
+Each weight object will contain:
+- id
+- date
+- weight
+- unit
+
+Each step object will contain:
+- date
+- steps
+
+*/
+
+/* 
+=========================================
+2. DOM Selectors
+=========================================
+
+Create an empty array called workouts.
+This will store workout objects.
+
+Create an empty array called weightEntries.
+This will store weight entry objects.
+
+Create an empty array called dailySteps.
+This will store daily step objects.
+
+Create an empty object called userProfile.
+This will store the user's basic profile information.
+
+Each workout object will contain:
+- id
+- exercise
+- date
+- weight
+- sets
+- reps
+
+Each weight object will contain:
+- id
+- date
+- weight
+- unit
+
+Each step object will contain:
+- date
+- steps
+
+*/
+
+/*
+=========================================
+3. Local Storage Keys
+=========================================
+
+Use these project-specific Local Storage keys:
+
+mtm6302-fitpulse-profile
+mtm6302-fitpulse-workouts
+mtm6302-fitpulse-weight-entries
+mtm6302-fitpulse-daily-steps
+
+*/
+
+/*
+=========================================
+4. Startup and loading data
+=========================================
+
+When the application opens:
+
+1. Prepare the arrays and profile object.
+2. Check Local Storage for saved information.
+3. If saved information exists, parse the JSON data.
+4. Load the information into the correct arrays and object.
+5. Display the saved profile information.
+6. Display the workout history.
+7. Display the weight history.
+8. Display available step information.
+9. Update dashboard summaries.
+
+If no saved information exists:
+- Keep the arrays empty.
+- Display the empty-state messages.
+- Allow the user to begin adding information.
+
+If saved information cannot be read:
+- Display a useful error message.
+- Avoid displaying invented information.
+*/
+
+/*
+=========================================
+5. Saving data
+=========================================
+
+Create a saveData() function.
+
+The function will:
+1. Convert the profile object into JSON.
+2. Convert the workout array into JSON.
+3. Convert the weight array into JSON.
+4. Convert the daily steps array into JSON.
+5. Save each value using its matching Local Storage key.
+
+Call saveData() after successfully adding,
+editing, or deleting information.
+*/
+
+/*
+=========================================
+6. Profile Setup
+=========================================
+
+Listen for the profile form submit event.
+
+Create a saveProfile() function.
+
+The function will:
+1. Prevent the form from refreshing the page.
+2. Read the user's name and email.
+3. Remove unnecessary spaces from the values.
+4. Check that the name and email are valid.
+5. Display an error if required information is missing.
+6. Save the information in the userProfile object.
+7. Save the profile using Local Storage.
+8. Display a success message.
+9. Update the profile information shown in Settings.
+
+=========================================
+7. F1 - Workout Tracking
+=========================================
+
+Listen for the workout form submit event.
+
+Create an addWorkout() function.
+
+The function will:
+1. Prevent the page from refreshing.
+2. Read the selected exercise.
+3. Read the custom exercise field.
+4. Read the workout date.
+5. Read the weight lifted.
+6. Read the number of sets.
+7. Read the number of reps.
+8. Check whether the required information is present.
+9. If Custom is selected, use the custom exercise name.
+10. Check that weight, sets and reps are valid numbers.
+11. Create a new workout object with a unique ID.
+12. Add the object to the workouts array.
+13. Call showWorkouts().
+14. Call saveData().
+15. Clear the form.
+16. Display a success message.
+
+If information is missing or invalid:
+- Do not add the workout.
+- Display an error message.
+- Keep the saved information unchanged.
+
+Create a showWorkouts() function.
+
+The function will:
+1. Clear the current workout history display.
+2. Check whether the workouts array is empty.
+3. If empty, show the empty-state message.
+4. If entries exist, create a display item for each workout.
+5. Display exercise, date, weight, sets and reps.
+6. Add an Edit button to each entry.
+7. Add a Delete button to each entry.
+
+Create an editWorkout() function.
+
+The function will:
+1. Identify the workout using its ID.
+2. Find the selected workout in the array.
+3. Allow the user to change its information.
+4. Validate the updated information.
+5. Update the existing object.
+6. Refresh the workout history.
+7. Save the updated array.
+
+Create a deleteWorkout() function.
+
+The function will:
+1. Identify the selected workout using its ID.
+2. Remove that workout from the array.
+3. Refresh the workout history.
+4. Save the updated array.
+
+Multiple entries for the same exercise on the same
+date must be allowed.
+
+=========================================
+8. F2 - Weight Tracking
+=========================================
+
+Listen for the weight form submit event.
+
+Create an addWeight() function.
+
+The function will:
+1. Prevent the page from refreshing.
+2. Read the date.
+3. Read the body weight.
+4. Read the selected unit.
+5. Check that the required fields are filled in.
+6. Check that the weight is a valid positive number.
+7. Create a new weight object with a unique ID.
+8. Add the object to the weightEntries array.
+9. Call showWeights().
+10. Call saveData().
+11. Clear the form.
+12. Display a success message.
+
+If the information is invalid:
+- Do not add the entry.
+- Display an error message.
+- Keep existing entries unchanged.
+
+Create a showWeights() function.
+
+The function will:
+1. Clear the current weight history display.
+2. Check whether the weightEntries array is empty.
+3. If empty, display an empty-state message.
+4. If entries exist, display each date, weight and unit.
+5. Add Edit and Delete buttons to each entry.
+
+Create an editWeight() function.
+
+The function will:
+1. Find the selected entry using its ID.
+2. Allow the user to update its date, weight and unit.
+3. Validate the updated information.
+4. Update the object in the array.
+5. Refresh the history display.
+6. Save the updated information.
+
+Create a deleteWeight() function.
+
+The function will:
+1. Find the selected entry using its ID.
+2. Remove it from the weightEntries array.
+3. Refresh the history display.
+4. Save the updated information.
+
+=========================================
+9. F3 - Step Tracking
+=========================================
+
+Create a showSteps() function.
+
+The function will:
+1. Check whether a supported phone step-tracking
+   source is available.
+2. If available, request permission if required.
+3. Display a loading message while step information
+   is being requested.
+4. Receive the available daily step count.
+5. Display the daily step count.
+6. Save available step information if appropriate.
+7. Update the dashboard step summary.
+
+If step tracking is unavailable:
+- Do not create a fake step count.
+- Display the unavailable message.
+- Explain that a supported step source is required.
+
+If the request fails:
+- Display an error message.
+- Do not replace the saved information with fake data.
+
+The phone step source must be investigated and
+confirmed before this feature is implemented.
+
+=========================================
+10. Dashboard and Statistics
+=========================================
+
+Create an updateDashboard() function.
+
+The function will:
+1. Count the saved workout entries.
+2. Find the latest weight entry.
+3. Display available daily step information.
+4. Update the dashboard summary cards.
+5. Calculate totals from the arrays instead of
+   storing duplicate totals.
+
+Create an updateStatistics() function.
+
+The function will:
+1. Display the total number of workouts.
+2. Calculate the average weight where appropriate.
+3. Display available progress information.
+4. Update the progress areas.
+
+=========================================
+11. Navigation
+=========================================
+
+The navigation links will take the user to the
+matching sections of the page.
+
+Check that each navigation link points to the
+correct section ID.
+
+The navigation should remain usable on mobile
+and desktop screens.
+
+=========================================
+12. Clear Data
+=========================================
+
+Create a clearData() function.
+
+The function will:
+1. Ask the user to confirm before deleting data.
+2. Remove the Fitpulse Local Storage keys.
+3. Reset the workouts array.
+4. Reset the weightEntries array.
+5. Reset the dailySteps array.
+6. Reset the userProfile object.
+7. Refresh the page displays.
+8. Show the empty-state messages.
+
+Do not clear saved information without confirmation.
+
+/*
+=========================================
+13. Event Listeners
+=========================================
+
+Add a submit event listener to the profile form.
+Call saveProfile() when submitted.
+
+Add a submit event listener to the workout form.
+Call addWorkout() when submitted.
+
+Add a submit event listener to the weight form.
+Call addWeight() when submitted.
+
+Add click event listeners for workout Edit buttons.
+Call editWorkout() for the selected entry.
+
+Add click event listeners for workout Delete buttons.
+Call deleteWorkout() for the selected entry.
+
+Add click event listeners for weight Edit buttons.
+Call editWeight() for the selected entry.
+
+Add click event listeners for weight Delete buttons.
+Call deleteWeight() for the selected entry.
+
+Add a click event listener for the clear-data button.
+Call clearData() after confirmation.
+*/
+
+/*
+=========================================
+14. Final Startup Order
+=========================================
+
+When the application starts:
+
+1. Prepare variables and arrays.
+2. Select the required HTML elements.
+3. Load saved information from Local Storage.
+4. Display the saved profile.
+5. Display workouts.
+6. Display weight entries.
+7. Display available step information.
+8. Update dashboard and statistics.
+9. Prepare event listeners.
+*/
