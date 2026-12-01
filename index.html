@@ -23,7 +23,48 @@
     </header>
 
     <main>
+        <!-- Welcome and Profile Setup -->
+         <section id="welcome" class="welcome-section">
+            <div class="welcome-content">
+                <p class="welcome-message">WELCOME TO FITPULSE</p>
+                <h1>Track. Improve. Achieve.</h1>
+                <p>
+                    Keep your workouts, weight and daily activities organized in one place.
+                </p>
+                <a href="#profile-setup" class="button">Get Started</a>
+            </div>
 
+            <div class="setup-card">
+                <h2>Set Up Your Profile</h2>
+                <p>Set up your basic Fitpulse profile to get started.</p>
+
+                <form id="profile-form">
+                    <div class="form-group">
+                        <label for="profile-name">Your Name</label>
+                        <input
+                        type="text"
+                        id="profile-name"
+                        name="profile-name"
+                        placeholder="Enter your name"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profile-email">Your Email</label>
+                        <input
+                            type="email"
+                            id="profile-email"
+                            name="profile-email"
+                            placeholder="Enter your email"
+                        >
+                    </div>
+
+                    <button type="submit" class="button">Save Profile</button>
+
+                    <p id="profile-message" class="form-message" aria-live="polite"></p>
+                </form>
+            </div>
+            </section>  
 
     </main>
     
