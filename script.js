@@ -982,37 +982,6 @@ The function will:
 3. Display available progress information.
 4. Update the progress areas.
 
-=========================================
-11. Navigation
-=========================================
-
-The navigation links will take the user to the
-matching sections of the page.
-
-Check that each navigation link points to the
-correct section ID.
-
-The navigation should remain usable on mobile
-and desktop screens.
-
-=========================================
-12. Clear Data
-=========================================
-
-Create a clearData() function.
-
-The function will:
-1. Ask the user to confirm before deleting data.
-2. Remove the Fitpulse Local Storage keys.
-3. Reset the workouts array.
-4. Reset the weightEntries array.
-5. Reset the dailySteps array.
-6. Reset the userProfile object.
-7. Refresh the page displays.
-8. Show the empty-state messages.
-
-Do not clear saved information without confirmation.
-
 */
 
 function updateDashboard() {
@@ -1050,6 +1019,90 @@ function updateDashboard() {
     }
 }
 
+function updateStatistics() {
+    const totalWorkouts = document.querySelector(
+        "#total-workouts, #statistics-workouts"
+    );
+
+    const averageWeight = document.querySelector(
+        "#average-weight, #statistics-weight"
+    );
+
+    if (totalWorkouts) {
+        totalWorkouts.textContent = workouts.length;
+    }
+
+    if (averageWeight) {
+        if (weightEntries.length === 0) {
+            averageWeight.textContent = "--";
+        } else {
+            // Only average entries using the same unit.
+            const lbsEntries = weightEntries.filter(entry => entry.unit === "lbs");
+            const kgEntries = weightEntries.filter(entry => entry.unit === "kg");
+
+            let averageText = [];
+
+            if (lbsEntries.length > 0) {
+                const total = lbsEntries.reduce((sum, entry) => {
+                    return sum + entry.weight;
+                }, 0);
+
+                averageText.push(
+                    `${(total / lbsEntries.length).toFixed(1)} lbs`
+                );
+            }
+
+            if (kgEntries.length > 0) {
+                const total = kgEntries.reduce((sum, entry) => {
+                    return sum + entry.weight;
+                }, 0);
+
+                averageText.push(
+                    `${(total / kgEntries.length).toFixed(1)} kg`
+                );
+            }
+
+            averageWeight.textContent = averageText.join(" / ");
+        }
+    }
+}
+
+/*
+=========================================
+11. Navigation
+=========================================
+
+The navigation links will take the user to the
+matching sections of the page.
+
+Check that each navigation link points to the
+correct section ID.
+
+The navigation should remain usable on mobile
+and desktop screens.
+
+=========================================
+12. Clear Data
+=========================================
+
+Create a clearData() function.
+
+The function will:
+1. Ask the user to confirm before deleting data.
+2. Remove the Fitpulse Local Storage keys.
+3. Reset the workouts array.
+4. Reset the weightEntries array.
+5. Reset the dailySteps array.
+6. Reset the userProfile object.
+7. Refresh the page displays.
+8. Show the empty-state messages.
+
+Do not clear saved information without confirmation.
+
+*/
+
+
+
 /*
 =========================================
 13. Event Listeners
@@ -1080,6 +1133,67 @@ Add a click event listener for the clear-data button.
 Call clearData() after confirmation.
 */
 
+// Profile form.
+if (profileForm) {
+    profileForm.addEventListener("submit", saveProfile);
+}
+
+// Workout form.
+if (workoutForm) {
+    workoutForm.addEventListener("submit", addWorkout);
+}
+
+// Weight form.
+if (weightForm) {
+    weightForm.addEventListener("submit", addWeight);
+}
+
+// Workout Edit and Delete buttons.
+// Event delegation allows buttons to work
+// even after the history is refreshed.
+if (workoutHistory) {
+    workoutHistory.addEventListener("click", function(event) {
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) {
+            return;
+        }
+
+        const id = Number(button.dataset.id);
+        const action = button.dataset.action;
+
+        if (action === "edit") {
+            editWorkout(id);
+        }
+
+        if (action === "delete") {
+            deleteWorkout(id);
+        }
+    });
+}
+
+// Weight Edit and Delete buttons.
+if (weightHistory) {
+    weightHistory.addEventListener("click", function(event) {
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) {
+            return;
+        }
+
+        const id = Number(button.dataset.id);
+        const action = button.dataset.action;
+
+        if (action === "edit") {
+            editWeight(id);
+        }
+
+        if (action === "delete") {
+            deleteWeight(id);
+        }
+    });
+}
+
 /*
 =========================================
 14. Final Startup Order
@@ -1097,3 +1211,26 @@ When the application starts:
 8. Update dashboard and statistics.
 9. Prepare event listeners.
 */
+
+function startApp() {
+    // Load saved information.
+    loadData();
+
+    // Display saved information.
+    showProfile();
+    showWorkouts();
+    showWeights();
+    showSteps();
+
+    // Update dashboard and statistics.
+    updateDashboard();
+    updateStatistics();
+
+    // Prepare the Clear Data button.
+    setupClearButton();
+
+    console.log("Fitpulse application started successfully!");
+}
+
+// Start the application.
+startApp();
