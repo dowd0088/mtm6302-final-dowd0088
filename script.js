@@ -196,7 +196,7 @@ function formatDate(date) {
 
 /*
 =========================================
-5. Saving data
+5. Local Storage & Saving data
 =========================================
 
 Create a saveData() function.
@@ -211,6 +211,79 @@ The function will:
 Call saveData() after successfully adding,
 editing, or deleting information.
 */
+
+function loadData() {
+    try {
+        const savedProfile = localStorage.getItem(STORAGE_KEYS.profile);
+        const savedWorkouts = localStorage.getItem(STORAGE_KEYS.workouts);
+        const savedWeights = localStorage.getItem(STORAGE_KEYS.weights);
+        const savedSteps = localStorage.getItem(STORAGE_KEYS.steps);
+
+        userProfile = savedProfile ? JSON.parse(savedProfile) : {
+            name: "",
+            email: ""
+        };
+
+        workouts = savedWorkouts ? JSON.parse(savedWorkouts) : [];
+        weightEntries = savedWeights ? JSON.parse(savedWeights) : [];
+        dailySteps = savedSteps ? JSON.parse(savedSteps) : [];
+
+        // Make sure saved information has the expected format.
+        if (!Array.isArray(workouts)) {
+            workouts = [];
+        }
+
+        if (!Array.isArray(weightEntries)) {
+            weightEntries = [];
+        }
+
+        if (!Array.isArray(dailySteps)) {
+            dailySteps = [];
+        }
+
+        if (!userProfile || typeof userProfile !== "object") {
+            userProfile = { name: "", email: "" };
+        }
+
+    } catch (error) {
+        console.error("Could not load Fitpulse data:", error);
+
+        workouts = [];
+        weightEntries = [];
+        dailySteps = [];
+        userProfile = { name: "", email: "" };
+
+        alert("Some saved information could not be read. Your app has started with empty information.");
+    }
+}
+
+function saveData() {
+    try {
+        localStorage.setItem(
+            STORAGE_KEYS.profile,
+            JSON.stringify(userProfile)
+        );
+
+        localStorage.setItem(
+            STORAGE_KEYS.workouts,
+            JSON.stringify(workouts)
+        );
+
+        localStorage.setItem(
+            STORAGE_KEYS.weights,
+            JSON.stringify(weightEntries)
+        );
+
+        localStorage.setItem(
+            STORAGE_KEYS.steps,
+            JSON.stringify(dailySteps)
+        );
+
+    } catch (error) {
+        console.error("Could not save Fitpulse data:", error);
+        alert("Your information could not be saved. Check your browser storage settings.");
+    }
+}
 
 /*
 =========================================
