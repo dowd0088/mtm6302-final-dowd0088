@@ -43,6 +43,15 @@ Each step object will contain:
 
 */
 
+let workouts = [];
+let weightEntries = [];
+let dailySteps = [];
+
+let userProfile = {
+    name: "",
+    email: ""
+};
+
 /* 
 =========================================
 2. DOM Selectors
@@ -80,6 +89,17 @@ Each step object will contain:
 
 */
 
+const profileForm = document.querySelector("#profile-form");
+const workoutForm = document.querySelector("#workout-form");
+const weightForm = document.querySelector("#weight-form");
+
+const workoutHistory = document.querySelector("#workout-history");
+const weightHistory = document.querySelector("#weight-history");
+
+const profileMessage = document.querySelector("#profile-message");
+const workoutMessage = document.querySelector("#workout-message");
+const weightMessage = document.querySelector("#weight-message");
+
 /*
 =========================================
 3. Local Storage Keys
@@ -93,6 +113,8 @@ mtm6302-fitpulse-weight-entries
 mtm6302-fitpulse-daily-steps
 
 */
+
+
 
 /*
 =========================================
