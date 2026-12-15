@@ -941,6 +941,25 @@ If the request fails:
 The phone step source must be investigated and
 confirmed before this feature is implemented.
 
+*/
+
+function showSteps() {
+    const stepCount = document.querySelector("#step-count");
+    const stepStatus = document.querySelector("#step-status");
+
+    if (stepCount) {
+        stepCount.textContent = "--";
+    }
+
+    if (stepStatus) {
+        stepStatus.textContent =
+            "Step tracking is currently unavailable. A supported phone step-tracking source is required.";
+    }
+
+}
+
+
+/*
 =========================================
 10. Dashboard and Statistics
 =========================================
@@ -993,6 +1012,43 @@ The function will:
 8. Show the empty-state messages.
 
 Do not clear saved information without confirmation.
+
+*/
+
+function updateDashboard() {
+    const workoutCount = document.querySelector(
+        "#workout-count, #dashboard-workouts, #total-workouts"
+    );
+
+    const latestWeightDisplay = document.querySelector(
+        "#latest-weight, #dashboard-weight"
+    );
+
+    const stepDisplay = document.querySelector(
+        "#step-count, #dashboard-steps"
+    );
+
+    if (workoutCount) {
+        workoutCount.textContent = workouts.length;
+    }
+
+    if (latestWeightDisplay) {
+        if (weightEntries.length > 0) {
+            const latestEntry = [...weightEntries].sort((a, b) => {
+                return b.date.localeCompare(a.date);
+            })[0];
+
+            latestWeightDisplay.textContent =
+                `${latestEntry.weight} ${latestEntry.unit}`;
+        } else {
+            latestWeightDisplay.textContent = "--";
+        }
+    }
+
+    if (stepDisplay) {
+        stepDisplay.textContent = "--";
+    }
+}
 
 /*
 =========================================
