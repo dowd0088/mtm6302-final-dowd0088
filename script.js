@@ -451,55 +451,45 @@ Multiple entries for the same exercise on the same
 date must be allowed.
 */
 
+
 function addWorkout(event) {
     event.preventDefault();
 
-    const exerciseSelect = getField(
-        workoutForm,
-        "#exercise, #workout-exercise, [name='exercise']"
-    );
+    // Get information from the workout form.
+    const exerciseSelect = document.querySelector("#exercise");
+    const customExercise = document.querySelector("#custom-exercise");
+    const dateInput = document.querySelector("#workout-date");
+    const weightInput = document.querySelector("#workout-weight");
+    const setsInput = document.querySelector("#workout-sets");
+    const repsInput = document.querySelector("#workout-reps");
 
-    const customExercise = getFieldValue(
-        workoutForm,
-        "#custom-exercise, [name='custom-exercise']"
-    );
+    // Check which exercise was selected.
+    let exercise = exerciseSelect.value;
 
-    let exercise = exerciseSelect ? exerciseSelect.value.trim() : "";
-
-    // Use the custom exercise name when Custom is selected.
-    if (exercise.toLowerCase() === "custom") {
-        exercise = customExercise;
+    if (exercise === "Custom") {
+        exercise = customExercise.value.trim();
     }
 
-    const date = getFieldValue(
-        workoutForm,
-        "#workout-date, #date, [name='date']"
-    );
+    // Get the remaining form values.
+    const date = dateInput.value;
+    const weight = Number(weightInput.value);
+    const sets = Number(setsInput.value);
+    const reps = Number(repsInput.value);
 
-    const weight = Number(getFieldValue(
-        workoutForm,
-        "#workout-weight, #weight-lifted, [name='weight']"
-    ));
+    // Check that required information is entered.
+    if (!exercise || !date || weightInput.value === "" ||
+        setsInput.value === "" || repsInput.value === "") {
 
-    const sets = Number(getFieldValue(
-        workoutForm,
-        "#sets, [name='sets']"
-    ));
-
-    const reps = Number(getFieldValue(
-        workoutForm,
-        "#reps, [name='reps']"
-    ));
-
-    if (!exercise || !date) {
         showMessage(
             workoutMessage,
-            "Please complete all required fields.",
+            "Please complete all workout fields.",
             true
         );
+
         return;
     }
 
+    // Check that the numbers are valid.
     if (
         !Number.isFinite(weight) ||
         weight < 0 ||
@@ -510,12 +500,14 @@ function addWorkout(event) {
     ) {
         showMessage(
             workoutMessage,
-            "Enter a valid weight, sets, and reps.",
+            "Please enter a valid weight, sets, and reps.",
             true
         );
+
         return;
     }
 
+    // Create a new workout object.
     const newWorkout = {
         id: createID(),
         exercise: exercise,
@@ -525,13 +517,16 @@ function addWorkout(event) {
         reps: reps
     };
 
+    // Add the workout to the array.
     workouts.push(newWorkout);
 
+    // Save and update the application.
     saveData();
     showWorkouts();
     updateDashboard();
     updateStatistics();
 
+    // Clear the form.
     workoutForm.reset();
 
     showMessage(
@@ -539,6 +534,7 @@ function addWorkout(event) {
         "Workout added successfully!"
     );
 }
+
 
 // Display workout history.
 function showWorkouts() {
@@ -735,41 +731,25 @@ The function will:
 
 */
 
+
 function addWeight(event) {
     event.preventDefault();
 
-    const date = getFieldValue(
-        weightForm,
-        "#weight-date, #date, [name='date']"
-    );
+    const dateInput = document.querySelector("#weight-date");
+    const weightInput = document.querySelector("#body-weight");
+    const unitInput = document.querySelector("#weight-unit");
 
-    const weight = Number(getFieldValue(
-        weightForm,
-        "#body-weight, #weight-value, #weight, [name='weight']"
-    ));
+    const date = dateInput.value;
+    const weight = Number(weightInput.value);
+    const unit = unitInput.value;
 
-    const unitField = getField(
-        weightForm,
-        "#weight-unit, #unit, [name='unit']"
-    );
-
-    const unit = unitField ? unitField.value : "lbs";
-
-    if (!date || !Number.isFinite(weight) || weight <= 0) {
+    if (!date || weightInput.value === "" || weight <= 0) {
         showMessage(
             weightMessage,
-            "Please enter a date and a valid positive weight.",
+            "Please enter a date and a valid body weight.",
             true
         );
-        return;
-    }
 
-    if (unit !== "lbs" && unit !== "kg") {
-        showMessage(
-            weightMessage,
-            "Please select lbs or kg.",
-            true
-        );
         return;
     }
 
@@ -794,6 +774,7 @@ function addWeight(event) {
         "Weight entry added successfully!"
     );
 }
+
 
 // Display weight history.
 function showWeights() {
@@ -1101,6 +1082,53 @@ Do not clear saved information without confirmation.
 
 */
 
+function clearData() {
+    const confirmed = confirm(
+        "Are you sure you want to clear all Fitpulse information? This cannot be undone."
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    // Remove only Fitpulse storage keys.
+    localStorage.removeItem(STORAGE_KEYS.profile);
+    localStorage.removeItem(STORAGE_KEYS.workouts);
+    localStorage.removeItem(STORAGE_KEYS.weights);
+    localStorage.removeItem(STORAGE_KEYS.steps);
+
+    // Reset application information.
+    workouts = [];
+    weightEntries = [];
+    dailySteps = [];
+
+    userProfile = {
+        name: "",
+        email: ""
+    };
+
+    // Refresh the page displays.
+    if (profileForm) {
+        profileForm.reset();
+    }
+
+    if (workoutForm) {
+        workoutForm.reset();
+    }
+
+    if (weightForm) {
+        weightForm.reset();
+    }
+
+    showProfile();
+    showWorkouts();
+    showWeights();
+    showSteps();
+    updateDashboard();
+    updateStatistics();
+
+    showMessage(profileMessage, "All Fitpulse information has been cleared.");
+}
 
 
 /*

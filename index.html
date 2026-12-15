@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fitpulse</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
     <!-- Header and Navigation -->
 
     <header class="site-header">
         <a href="#dashboard" class="logo">Fitpulse<span>.</span></a>
-        <nav class ="site-nav">
+        <nav class="site-nav">
             <a href="#dashboard">Dashboard</a>
             <a href="#workouts">Workouts</a>
             <a href="#weight">Weight</a>
@@ -25,7 +27,7 @@
 
     <main>
         <!-- Welcome and Profile Setup -->
-         <section id="welcome" class="welcome-section">
+        <section id="welcome" class="welcome-section">
             <div class="welcome-content">
                 <p class="welcome-message">WELCOME TO FITPULSE</p>
                 <h1>Track. Improve. Achieve.</h1>
@@ -42,22 +44,12 @@
                 <form id="profile-form">
                     <div class="form-group">
                         <label for="profile-name">Your Name</label>
-                        <input
-                        type="text"
-                        id="profile-name"
-                        name="profile-name"
-                        placeholder="Enter your name"
-                        >
+                        <input type="text" id="profile-name" name="profile-name" placeholder="Enter your name">
                     </div>
 
                     <div class="form-group">
                         <label for="profile-email">Your Email</label>
-                        <input
-                            type="email"
-                            id="profile-email"
-                            name="profile-email"
-                            placeholder="Enter your email"
-                        >
+                        <input type="email" id="profile-email" name="profile-email" placeholder="Enter your email">
                     </div>
 
                     <button type="submit" class="button">Save Profile</button>
@@ -65,19 +57,19 @@
                     <p id="profile-message" class="form-message" aria-live="polite"></p>
                 </form>
             </div>
-            </section>  
+        </section>
 
-            <!-- Home Section -->
+        <!-- Home Section -->
 
-            <section id="dashboard" class="page-section">
+        <section id="dashboard" class="page-section">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">YOUR FITNESS OVERVIEW</p>
-                    <h1>Welcome back!</h1>
+                    <h1>Welcome back, <span id="welcome-name">!</span></h1>
                     <p>Here's an overview of your activity.</p>
                 </div>
 
-                 <a href="#settings" class="text-link">View Profile</a>
+                <a href="#settings" class="text-link">View Profile</a>
             </div>
 
             <!-- Dashboard summary cards -->
@@ -86,27 +78,27 @@
 
                 <article class="dashboard-card steps-card">
                     <p class="card-label">Today's Steps</p>
-                    <h2>--</h2>
+                    <h2 id="dashboard-steps">--</h2>
                     <p>Step tracking status: Unavailable</p>
                     <a href="#steps" class="text-link">View Steps</a>
                 </article>
 
                 <article class="dashboard-card">
                     <p class="card-label">Workout Sessions</p>
-                    <h2>Sample</h2>
+                    <h2 id="dashboard-workouts">0</h2>
                     <p>Workout activity will appear here.</p>
                     <a href="#workouts" class="text-link">View Workouts</a>
                 </article>
 
                 <article class="dashboard-card">
                     <p class="card-label">Latest Weight</p>
-                    <h2>Sample</h2>
+                    <h2 id="dashboard-weight">--</h2>
                     <p>Your latest weight entry will appear here.</p>
                     <a href="#weight" class="text-link">View Weight</a>
                 </article>
             </div>
 
-             <!-- Quick action buttons -->
+            <!-- Quick action buttons -->
             <div class="content-card">
                 <h2>Quick Actions</h2>
 
@@ -146,7 +138,7 @@
 
         <!-- F1: Workout Tracking -->
 
-         <section id="workouts" class="page-section">
+        <section id="workouts" class="page-section">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">F1: WORKOUT TRACKING</p>
@@ -177,57 +169,31 @@
 
                         <div class="form-group">
                             <label for="custom-exercise">Custom Exercise</label>
-                            <input
-                                type="text"
-                                id="custom-exercise"
-                                name="custom-exercise"
-                                placeholder="Enter a custom exercise"
-                            >
+                            <input type="text" id="custom-exercise" name="custom-exercise"
+                                placeholder="Enter a custom exercise">
                         </div>
 
                         <div class="form-group">
                             <label for="workout-date">Date</label>
-                            <input
-                                type="date"
-                                id="workout-date"
-                                name="workout-date"
-                            >
+                            <input type="date" id="workout-date" name="workout-date">
                         </div>
 
                         <div class="form-group">
                             <label for="workout-weight">Weight Lifted</label>
-                            <input
-                                type="number"
-                                id="workout-weight"
-                                name="workout-weight"
-                                min="0"
-                                step="0.5"
-                                placeholder="e.g. 60"
-                            >
+                            <input type="number" id="workout-weight" name="workout-weight" min="0" step="0.5"
+                                placeholder="e.g. 60">
                         </div>
 
                         <div class="form-group">
                             <label for="workout-sets">Sets</label>
-                            <input
-                                type="number"
-                                id="workout-sets"
-                                name="workout-sets"
-                                min="1"
-                                step="1"
-                                placeholder="e.g. 3"
-                            >
+                            <input type="number" id="workout-sets" name="workout-sets" min="1" step="1"
+                                placeholder="e.g. 3">
                         </div>
 
                         <div class="form-group">
                             <label for="workout-reps">Reps</label>
-                            <input
-                                type="number"
-                                id="workout-reps"
-                                name="workout-reps"
-                                min="1"
-                                step="1"
-                                placeholder="e.g. 12"
-                            >
+                            <input type="number" id="workout-reps" name="workout-reps" min="1" step="1"
+                                placeholder="e.g. 12">
                         </div>
 
                         <button type="submit" class="button">
@@ -253,7 +219,7 @@
         </section>
 
         <!-- F2: Weight Tracking -->
-          <section id="weight" class="page-section">
+        <section id="weight" class="page-section">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">F2: WEIGHT TRACKING</p>
@@ -272,23 +238,13 @@
 
                         <div class="form-group">
                             <label for="weight-date">Date</label>
-                            <input
-                                type="date"
-                                id="weight-date"
-                                name="weight-date"
-                            >
+                            <input type="date" id="weight-date" name="weight-date">
                         </div>
 
                         <div class="form-group">
                             <label for="body-weight">Body Weight</label>
-                            <input
-                                type="number"
-                                id="body-weight"
-                                name="body-weight"
-                                min="0"
-                                step="0.1"
-                                placeholder="e.g. 177"
-                            >
+                            <input type="number" id="body-weight" name="body-weight" min="0" step="0.1"
+                                placeholder="e.g. 177">
                         </div>
 
                         <div class="form-group">
@@ -333,7 +289,7 @@
         </section>
 
         <!-- F3: Step Counter -->
-         <section id="steps" class="page-section">
+        <section id="steps" class="page-section">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">F3: STEP COUNTER</p>
@@ -376,7 +332,7 @@
         </section>
 
         <!-- Settings Section -->
-         <section id="settings" class="page-section">
+        <section id="settings" class="page-section">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">YOUR ACCOUNT</p>
@@ -387,9 +343,8 @@
 
             <div class="content-card">
                 <h2>Profile</h2>
-
-                <p>Your saved profile information will appear here.</p>
-
+                <p>Name: <span id="settings-profile-name">No profile saved</span></p>
+                <p>Email: <span id="settings-profile-email">No email saved</span></p>
                 <a href="#welcome" class="text-link">Edit Profile</a>
             </div>
 
@@ -415,7 +370,7 @@
 
         <!-- Desktop Progress/Stats -->
 
-         <section id="statistics" class="page-section">
+        <section id="statistics" class="page-section">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">YOUR ACTIVITY</p>
@@ -427,19 +382,19 @@
             <div class="dashboard-grid">
                 <article class="dashboard-card">
                     <p class="card-label">Total Workouts</p>
-                    <h2>--</h2>
+                    <h2 id="statistics-workouts">0</h2>
                     <p>Based on your saved workout entries.</p>
                 </article>
 
                 <article class="dashboard-card">
                     <p class="card-label">Average Weight</p>
-                    <h2>--</h2>
+                    <h2 id="statistics-weight">--</h2>
                     <p>Based on your saved weight entries.</p>
                 </article>
 
                 <article class="dashboard-card">
                     <p class="card-label">Daily Steps</p>
-                    <h2>--</h2>
+                    <h2 id="statistics-steps">--</h2>
                     <p>Requires a supported step source.</p>
                 </article>
             </div>
@@ -457,12 +412,13 @@
 
     <!-- Footer -->
 
-      <footer class="site-footer">
+    <footer class="site-footer">
         <p>© 2026 Fitpulse. Track. Improve. Get Stronger.</p>
     </footer>
 
-<!-- JavaScript file -->
+    <!-- JavaScript file -->
     <script src="script.js"></script>
-    
+
 </body>
+
 </html>
