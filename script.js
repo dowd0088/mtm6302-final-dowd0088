@@ -592,7 +592,7 @@ function showWorkouts() {
     });
 }
 
-/*
+
 // Edit an existing workout.
 function editWorkout(id) {
     const workout = workouts.find(item => item.id === id);
@@ -733,6 +733,185 @@ The function will:
 3. Refresh the history display.
 4. Save the updated information.
 
+*/
+
+function addWeight(event) {
+    event.preventDefault();
+
+    const date = getFieldValue(
+        weightForm,
+        "#weight-date, #date, [name='date']"
+    );
+
+    const weight = Number(getFieldValue(
+        weightForm,
+        "#body-weight, #weight-value, #weight, [name='weight']"
+    ));
+
+    const unitField = getField(
+        weightForm,
+        "#weight-unit, #unit, [name='unit']"
+    );
+
+    const unit = unitField ? unitField.value : "lbs";
+
+    if (!date || !Number.isFinite(weight) || weight <= 0) {
+        showMessage(
+            weightMessage,
+            "Please enter a date and a valid positive weight.",
+            true
+        );
+        return;
+    }
+
+    if (unit !== "lbs" && unit !== "kg") {
+        showMessage(
+            weightMessage,
+            "Please select lbs or kg.",
+            true
+        );
+        return;
+    }
+
+    const newEntry = {
+        id: createID(),
+        date: date,
+        weight: weight,
+        unit: unit
+    };
+
+    weightEntries.push(newEntry);
+
+    saveData();
+    showWeights();
+    updateDashboard();
+    updateStatistics();
+
+    weightForm.reset();
+
+    showMessage(
+        weightMessage,
+        "Weight entry added successfully!"
+    );
+}
+
+// Display weight history.
+function showWeights() {
+    if (!weightHistory) {
+        return;
+    }
+
+    weightHistory.replaceChildren();
+
+    if (weightEntries.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "empty-state";
+        emptyMessage.textContent = "No weight entries yet. Add your first entry to track your progress!";
+        weightHistory.appendChild(emptyMessage);
+        return;
+    }
+
+    const sortedEntries = [...weightEntries].sort((a, b) => {
+        return b.date.localeCompare(a.date);
+    });
+
+    sortedEntries.forEach(entry => {
+        const card = document.createElement("div");
+        card.className = "content-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = `${entry.weight} ${entry.unit}`;
+
+        const details = document.createElement("p");
+        details.textContent = formatDate(entry.date);
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "button";
+        editButton.textContent = "Edit";
+        editButton.dataset.action = "edit";
+        editButton.dataset.id = entry.id;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.dataset.action = "delete";
+        deleteButton.dataset.id = entry.id;
+        deleteButton.style.marginLeft = "10px";
+
+        card.append(heading, details, editButton, deleteButton);
+        weightHistory.appendChild(card);
+    });
+}
+
+// Edit an existing weight entry.
+function editWeight(id) {
+    const entry = weightEntries.find(item => item.id === id);
+
+    if (!entry) {
+        return;
+    }
+
+    const date = prompt("Date (YYYY-MM-DD):", entry.date);
+
+    if (date === null) {
+        return;
+    }
+
+    const weight = prompt("Body weight:", entry.weight);
+
+    if (weight === null) {
+        return;
+    }
+
+    const unit = prompt("Unit (lbs or kg):", entry.unit);
+
+    if (unit === null) {
+        return;
+    }
+
+    const updatedWeight = Number(weight);
+    const updatedUnit = unit.trim().toLowerCase();
+
+    if (
+        !date.trim() ||
+        !Number.isFinite(updatedWeight) ||
+        updatedWeight <= 0 ||
+        (updatedUnit !== "lbs" && updatedUnit !== "kg")
+    ) {
+        alert("Invalid information. Your weight entry was not changed.");
+        return;
+    }
+
+    entry.date = date.trim();
+    entry.weight = updatedWeight;
+    entry.unit = updatedUnit;
+
+    saveData();
+    showWeights();
+    updateDashboard();
+    updateStatistics();
+}
+
+// Delete a weight entry.
+function deleteWeight(id) {
+    const confirmed = confirm("Are you sure you want to delete this weight entry?");
+
+    if (!confirmed) {
+        return;
+    }
+
+    weightEntries = weightEntries.filter(entry => entry.id !== id);
+
+    saveData();
+    showWeights();
+    updateDashboard();
+    updateStatistics();
+}
+
+
+/*
 =========================================
 9. F3 - Step Tracking
 =========================================
