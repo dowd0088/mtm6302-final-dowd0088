@@ -305,6 +305,87 @@ The function will:
 8. Display a success message.
 9. Update the profile information shown in Settings.
 
+*/
+
+function saveProfile(event) {
+    event.preventDefault();
+
+    const name = getFieldValue(
+        profileForm,
+        "#profile-name, [name='name']"
+    );
+
+    const email = getFieldValue(
+        profileForm,
+        "#profile-email, [name='email']"
+    );
+
+    if (!name || !email) {
+        showMessage(
+            profileMessage,
+            "Please enter your name and email.",
+            true
+        );
+        return;
+    }
+
+    // Basic email validation.
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        showMessage(
+            profileMessage,
+            "Please enter a valid email address.",
+            true
+        );
+        return;
+    }
+
+    userProfile = {
+        name: name,
+        email: email
+    };
+
+    saveData();
+    showProfile();
+
+    showMessage(
+        profileMessage,
+        "Your profile has been saved successfully!"
+    );
+}
+
+// Display saved profile information.
+function showProfile() {
+    const nameField = document.querySelector("#profile-name");
+    const emailField = document.querySelector("#profile-email");
+
+    if (nameField && userProfile.name) {
+        nameField.value = userProfile.name;
+    }
+
+    if (emailField && userProfile.email) {
+        emailField.value = userProfile.email;
+    }
+
+    const welcomeName = document.querySelector("#welcome-name");
+    const settingsName = document.querySelector("#settings-profile-name");
+    const settingsEmail = document.querySelector("#settings-profile-email");
+
+    if (welcomeName) {
+        welcomeName.textContent = userProfile.name || "Welcome!";
+    }
+
+    if (settingsName) {
+        settingsName.textContent = userProfile.name || "No profile saved";
+    }
+
+    if (settingsEmail) {
+        settingsEmail.textContent = userProfile.email || "No email saved";
+    }
+}
+
+/*
 =========================================
 7. F1 - Workout Tracking
 =========================================
@@ -368,6 +449,235 @@ The function will:
 
 Multiple entries for the same exercise on the same
 date must be allowed.
+*/
+
+function addWorkout(event) {
+    event.preventDefault();
+
+    const exerciseSelect = getField(
+        workoutForm,
+        "#exercise, #workout-exercise, [name='exercise']"
+    );
+
+    const customExercise = getFieldValue(
+        workoutForm,
+        "#custom-exercise, [name='custom-exercise']"
+    );
+
+    let exercise = exerciseSelect ? exerciseSelect.value.trim() : "";
+
+    // Use the custom exercise name when Custom is selected.
+    if (exercise.toLowerCase() === "custom") {
+        exercise = customExercise;
+    }
+
+    const date = getFieldValue(
+        workoutForm,
+        "#workout-date, #date, [name='date']"
+    );
+
+    const weight = Number(getFieldValue(
+        workoutForm,
+        "#workout-weight, #weight-lifted, [name='weight']"
+    ));
+
+    const sets = Number(getFieldValue(
+        workoutForm,
+        "#sets, [name='sets']"
+    ));
+
+    const reps = Number(getFieldValue(
+        workoutForm,
+        "#reps, [name='reps']"
+    ));
+
+    if (!exercise || !date) {
+        showMessage(
+            workoutMessage,
+            "Please complete all required fields.",
+            true
+        );
+        return;
+    }
+
+    if (
+        !Number.isFinite(weight) ||
+        weight < 0 ||
+        !Number.isInteger(sets) ||
+        sets <= 0 ||
+        !Number.isInteger(reps) ||
+        reps <= 0
+    ) {
+        showMessage(
+            workoutMessage,
+            "Enter a valid weight, sets, and reps.",
+            true
+        );
+        return;
+    }
+
+    const newWorkout = {
+        id: createID(),
+        exercise: exercise,
+        date: date,
+        weight: weight,
+        sets: sets,
+        reps: reps
+    };
+
+    workouts.push(newWorkout);
+
+    saveData();
+    showWorkouts();
+    updateDashboard();
+    updateStatistics();
+
+    workoutForm.reset();
+
+    showMessage(
+        workoutMessage,
+        "Workout added successfully!"
+    );
+}
+
+// Display workout history.
+function showWorkouts() {
+    if (!workoutHistory) {
+        return;
+    }
+
+    workoutHistory.replaceChildren();
+
+    if (workouts.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "empty-state";
+        emptyMessage.textContent = "No workouts added yet. Start tracking your workouts!";
+        workoutHistory.appendChild(emptyMessage);
+        return;
+    }
+
+    // Display newest workouts first.
+    const sortedWorkouts = [...workouts].sort((a, b) => {
+        return b.date.localeCompare(a.date);
+    });
+
+    sortedWorkouts.forEach(workout => {
+        const card = document.createElement("div");
+        card.className = "content-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = workout.exercise;
+
+        const details = document.createElement("p");
+        details.textContent =
+            `${formatDate(workout.date)} | ${workout.weight} lbs | ${workout.sets} sets | ${workout.reps} reps`;
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "button";
+        editButton.textContent = "Edit";
+        editButton.dataset.action = "edit";
+        editButton.dataset.id = workout.id;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.dataset.action = "delete";
+        deleteButton.dataset.id = workout.id;
+        deleteButton.style.marginLeft = "10px";
+
+        card.append(heading, details, editButton, deleteButton);
+        workoutHistory.appendChild(card);
+    });
+}
+
+/*
+// Edit an existing workout.
+function editWorkout(id) {
+    const workout = workouts.find(item => item.id === id);
+
+    if (!workout) {
+        return;
+    }
+
+    const exercise = prompt("Exercise name:", workout.exercise);
+
+    if (exercise === null) {
+        return;
+    }
+
+    const date = prompt("Workout date (YYYY-MM-DD):", workout.date);
+
+    if (date === null) {
+        return;
+    }
+
+    const weight = prompt("Weight lifted in lbs:", workout.weight);
+
+    if (weight === null) {
+        return;
+    }
+
+    const sets = prompt("Number of sets:", workout.sets);
+
+    if (sets === null) {
+        return;
+    }
+
+    const reps = prompt("Number of reps:", workout.reps);
+
+    if (reps === null) {
+        return;
+    }
+
+    const updatedWeight = Number(weight);
+    const updatedSets = Number(sets);
+    const updatedReps = Number(reps);
+
+    if (
+        !exercise.trim() ||
+        !date.trim() ||
+        !Number.isFinite(updatedWeight) ||
+        updatedWeight < 0 ||
+        !Number.isInteger(updatedSets) ||
+        updatedSets <= 0 ||
+        !Number.isInteger(updatedReps) ||
+        updatedReps <= 0
+    ) {
+        alert("Invalid information. Your workout was not changed.");
+        return;
+    }
+
+    workout.exercise = exercise.trim();
+    workout.date = date.trim();
+    workout.weight = updatedWeight;
+    workout.sets = updatedSets;
+    workout.reps = updatedReps;
+
+    saveData();
+    showWorkouts();
+    updateDashboard();
+    updateStatistics();
+}
+
+// Delete a workout.
+function deleteWorkout(id) {
+    const confirmed = confirm("Are you sure you want to delete this workout?");
+
+    if (!confirmed) {
+        return;
+    }
+
+    workouts = workouts.filter(workout => workout.id !== id);
+
+    saveData();
+    showWorkouts();
+    updateDashboard();
+    updateStatistics();
+}
+
+/*
 
 =========================================
 8. F2 - Weight Tracking
