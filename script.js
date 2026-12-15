@@ -114,7 +114,12 @@ mtm6302-fitpulse-daily-steps
 
 */
 
-
+const STORAGE_KEYS = {
+    profile: "mtm6302-fitpulse-profile",
+    workouts: "mtm6302-fitpulse-workouts",
+    weights: "mtm6302-fitpulse-weight-entries",
+    steps: "mtm6302-fitpulse-daily-steps"
+};
 
 /*
 =========================================
@@ -142,6 +147,52 @@ If saved information cannot be read:
 - Display a useful error message.
 - Avoid displaying invented information.
 */
+
+// Find a form field using possible IDs or names.
+function getField(form, selectors) {
+    if (!form) {
+        return null;
+    }
+
+    return form.querySelector(selectors);
+}
+
+// Get the value from a form field.
+function getFieldValue(form, selectors) {
+    const field = getField(form, selectors);
+
+    return field ? field.value.trim() : "";
+}
+
+// Display a message to the user.
+function showMessage(element, message, isError = false) {
+    if (!element) {
+        return;
+    }
+
+    element.textContent = message;
+    element.style.color = isError ? "#FF6B6B" : "#FF934A";
+}
+
+// Create a unique ID for new entries.
+function createID() {
+    return Date.now() + Math.floor(Math.random() * 1000);
+}
+
+// Format dates for display.
+function formatDate(date) {
+    if (!date) {
+        return "No date";
+    }
+
+    const parts = date.split("-");
+
+    if (parts.length !== 3) {
+        return date;
+    }
+
+    return `${parts[1]}/${parts[2]}/${parts[0]}`;
+}
 
 /*
 =========================================
