@@ -72,20 +72,20 @@ section {
     color: #FF7518;
 }
 
-.main-navigation {
+.site-nav {
     display: flex;
     align-items: center;
     gap: 24px;
 }
 
-.main-navigation a,
+.site-nav a,
 .profile-link {
     color: #CCCCCC;
     font-size: 0.9rem;
     transition: color 0.2s ease;
 }
 
-.main-navigation a:hover,
+.site-nav a:hover,
 .profile-link:hover {
     color: #FF7518;
 }
@@ -377,7 +377,7 @@ button:focus-visible {
         gap: 15px;
     }
 
-    .main-navigation {
+    .site-nav {
         width: 100%;
         flex-wrap: wrap;
         gap: 12px 18px;
@@ -431,11 +431,11 @@ button:focus-visible {
         font-size: 1.4rem;
     }
 
-    .main-navigation {
+    .site-nav {
         gap: 10px;
     }
 
-    .main-navigation a {
+    .site-nav a {
         font-size: 0.8rem;
     }
 
